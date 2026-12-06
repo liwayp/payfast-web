@@ -1,6 +1,5 @@
 """Unit tests: no database needed."""
 
-import pytest
 
 import app as payfast
 
