@@ -1,0 +1,16 @@
+name: hello
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  greet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Say hello
+        env:
+          ACTOR: ${{ github.actor }}
+        run: echo "Hello from $ACTOR"
+      - name: Where am I running?
+        run: uname -a; nproc; free -h; df -h /
