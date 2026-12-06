@@ -35,11 +35,16 @@ jobs:
     needs: greet
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
       - name: Write the job summary
         env:
           SHORT_SHA: ${{ needs.greet.outputs.short_sha }}
         run: |
           {
             echo "### payfast-web at $SHORT_SHA"
+            echo "- Python: $(python --version)"
             echo "- Files: $(git ls-files | wc -l)"
           } >> "$GITHUB_STEP_SUMMARY"
