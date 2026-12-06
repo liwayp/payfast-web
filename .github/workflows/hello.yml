@@ -36,9 +36,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@v77
         with:
-          python-version: "3.12"
+          python-version: 3.10
       - name: Write the job summary
         env:
           SHORT_SHA: ${{ needs.greet.outputs.short_sha }}
