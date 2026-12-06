@@ -48,3 +48,14 @@ jobs:
             echo "- Python: $(python --version)"
             echo "- Files: $(git ls-files | wc -l)"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Only on pull requests
+        if: github.event_name == 'pull_request'
+        run: echo "This run checks a pull request"
+      - name: Only when something failed
+        if: failure()
+        run: echo "A step above failed. Read its log first."
+      - name: PR title, passed safely through env
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "PR title: $TITLE"
