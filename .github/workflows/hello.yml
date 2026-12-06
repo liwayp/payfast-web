@@ -2,7 +2,14 @@ name: hello
 
 on:
   push:
+  pull_request:
   workflow_dispatch:
+    inputs:
+      who:
+        description: Who is on call today?
+        default: platform team
+  schedule:
+    - cron: "17 6 * * 1-5" # 06:17 UTC = 11:17 in Tashkent
 
 jobs:
   greet:
@@ -11,6 +18,10 @@ jobs:
       - name: Say hello
         env:
           ACTOR: ${{ github.actor }}
-        run: echo "Hello from $ACTOR"
+          EVENT: ${{ github.event_name }}
+          WHO: ${{ inputs.who || 'nobody (not a manual run)' }}
+        run: |
+          echo "Hello from $ACTOR, started by: $EVENT"
+          echo "On call: $WHO"
       - name: Where am I running?
         run: uname -a; nproc; free -h; df -h /
