@@ -20,3 +20,21 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
+
+  test:
+    needs: lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Unit tests
+        run: pytest -m "not integration" --junitxml=reports/unit.xml
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: unit-report
+          path: reports/
+          retention-days: 7
