@@ -38,3 +38,29 @@ jobs:
           name: unit-report
           path: reports/
           retention-days: 7
+
+  integration:
+    needs: test
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: payfast
+          POSTGRES_USER: payfast
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U payfast -d payfast"
+          --health-interval 5s --health-retries 10
+    env:
+      DB_HOST: localhost
+      DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: pytest -m integration
