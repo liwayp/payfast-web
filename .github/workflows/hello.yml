@@ -48,8 +48,6 @@ jobs:
             echo "- Python: $(python --version)"
             echo "- Files: $(git ls-files | wc -l)"
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Fail on purpose
-        run: exit 1
       - name: Only on pull requests
         if: github.event_name == 'pull_request'
         run: echo "This run checks a pull request"
