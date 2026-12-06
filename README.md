@@ -29,3 +29,5 @@ pytest -m integration           # needs PostgreSQL: DB_HOST, DB_PORT, DB_PASSWOR
 ```
 
 CI: GitHub Actions runs `hello` on push, on pull requests, by hand and every weekday at 06:17 UTC.
+
+Steps with `if:` run only when their condition is true (PF-705).
