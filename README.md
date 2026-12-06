@@ -27,3 +27,5 @@ pip install -r requirements.txt -r requirements-dev.txt
 pytest -m "not integration"     # unit tests, no database
 pytest -m integration           # needs PostgreSQL: DB_HOST, DB_PORT, DB_PASSWORD
 ```
+
+CI: GitHub Actions runs `hello` on push, on pull requests, by hand and every weekday at 06:17 UTC.
