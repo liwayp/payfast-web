@@ -14,6 +14,8 @@ on:
 jobs:
   greet:
     runs-on: ubuntu-24.04
+    outputs:
+      short_sha: ${{ steps.sha.outputs.short }}
     steps:
       - name: Say hello
         env:
@@ -25,3 +27,19 @@ jobs:
           echo "On call: $WHO"
       - name: Where am I running?
         run: uname -a; nproc; free -h; df -h /
+      - name: Short commit id
+        id: sha
+        run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: greet
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Write the job summary
+        env:
+          SHORT_SHA: ${{ needs.greet.outputs.short_sha }}
+        run: |
+          {
+            echo "### payfast-web at $SHORT_SHA"
+            echo "- Files: $(git ls-files | wc -l)"
+          } >> "$GITHUB_STEP_SUMMARY"
