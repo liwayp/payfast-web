@@ -79,3 +79,21 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: pytest -m integration
+
+  build:
+    needs: [test, integration]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image once
+        run: docker build -t "payfast-web:${GITHUB_SHA::7}" .
+      - name: Save it as a file
+        run: |
+          set -o pipefail
+          docker save "payfast-web:${GITHUB_SHA::7}" \
+            | gzip > payfast-web-image.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: payfast-web-image
+          path: payfast-web-image.tar.gz
+          retention-days: 7
