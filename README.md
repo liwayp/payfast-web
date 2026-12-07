@@ -1,5 +1,7 @@
 # payfast-web
 
+![ci](https://github.com/liwayp/payfast-web/actions/workflows/ci.yml/badge.svg)
+
 PayFast payments API: Flask + PostgreSQL. Week 7 (Unit 4 · DevOps): GitHub Actions and the CI pipeline.
 
 ## Endpoints
